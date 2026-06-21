@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard analisis interaktif untuk daftar pembelian aplikasi, game, buku premium di Google Play Store tanpa langganan dan item gratis.">
+    <title>Android Paid Library Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar or Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#a855f7"/>
+                            <stop offset="0.5" stop-color="#6366f1"/>
+                            <stop offset="1" stop-color="#3b82f6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="header-title-wrapper">
+                    <h1>Play Library</h1>
+                    <p class="subtitle">Android Premium Purchases Analysis</p>
+                </div>
+            </div>
+            <div class="header-info" style="display: flex; align-items: center; gap: 0.75rem;">
+                <button class="btn btn-icon" id="themeToggle" title="Ubah Tema">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon moon-icon">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon sun-icon hidden">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <span class="badge info-badge">
+                    <span class="indicator-dot green"></span>
+                    Local Database Loaded
+                </span>
+            </div>
+        </header>
+
+        <!-- Stats Overview Row -->
+        <section class="stats-overview" id="statsOverview">
+            <div class="stat-card">
+                <div class="stat-icon-wrapper purple">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2V22M17 5H9.5C8.5 5 7.5 5.8 7.5 7C7.5 8.2 8.5 9 9.5 9H14.5C15.5 9 16.5 9.8 16.5 11C16.5 12.2 15.5 13 14.5 13H7.5M16.5 17H9.5C8.5 17 7.5 16.2 7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>Total Pengeluaran</h3>
+                    <p class="stat-value" id="totalSpending">Rp 0</p>
+                    <p class="stat-label">*Transaksi sukses saja</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper blue">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21V19C20 17.9 19.1 17 18 17H6C4.9 17 4 17.9 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 13C14.2091 13 16 11.2091 16 9C16 6.79086 14.2091 5 12 5C9.79086 5 8 6.79086 8 9C8 11.2091 9.79086 13 12 13Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>Item Dimiliki</h3>
+                    <p class="stat-value" id="totalItems">0</p>
+                    <p class="stat-label">Aplikasi, Buku & Koin</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper pink">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>Tahun Teraktif</h3>
+                    <p class="stat-value" id="mostActiveYear">-</p>
+                    <p class="stat-label">Jumlah pembelian terbanyak</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon-wrapper orange">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3>Kategori Utama</h3>
+                    <p class="stat-value" id="topCategory">-</p>
+                    <p class="stat-label" id="topCategoryDetails">0 Items</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section class="visuals-section">
+            <div class="chart-card flex-2">
+                <div class="card-header">
+                    <h2>Tren Pengeluaran per Tahun</h2>
+                    <p class="card-subtitle">Riwayat dana yang dikeluarkan dalam rupiah</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="yearlyTrendChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card flex-1">
+                <div class="card-header">
+                    <h2>Distribusi Kategori</h2>
+                    <p class="card-subtitle">Pembagian item berdasarkan kategori</p>
+                </div>
+                <div class="chart-wrapper doughnut-wrapper">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace: Filters & Item List -->
+        <section class="main-workspace">
+            <div class="sidebar-filters">
+                <div class="filter-panel">
+                    <div class="panel-header">
+                        <h2>Filter & Pencarian</h2>
+                        <button class="btn btn-text-clear" id="resetFilters">Reset</button>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="form-group">
+                        <label for="searchInput">Cari Judul</label>
+                        <div class="search-input-wrapper">
+                            <input type="text" id="searchInput" placeholder="Ketik nama item...">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                                <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Category Select -->
+                    <div class="form-group">
+                        <label for="categoryFilter">Kategori</label>
+                        <select id="categoryFilter" class="form-select">
+                            <option value="all">Semua Kategori</option>
+                            <option value="Alat & Produktivitas">Alat & Produktivitas</option>
+                            <option value="Game">Game</option>
+                            <option value="Buku">Buku</option>
+                            <option value="Desain & Kreativitas">Desain & Kreativitas</option>
+                            <option value="Koin & Hiburan">Koin & Hiburan</option>
+                        </select>
+                    </div>
+
+                    <!-- Year Select -->
+                    <div class="form-group">
+                        <label for="yearFilter">Tahun</label>
+                        <select id="yearFilter" class="form-select">
+                            <option value="all">Semua Tahun</option>
+                            <!-- Will be populated dynamically -->
+                        </select>
+                    </div>
+
+                    <!-- Status Select -->
+                    <div class="form-group">
+                        <label for="statusFilter">Status Pesanan</label>
+                        <select id="statusFilter" class="form-select">
+                            <option value="all">Semua Status</option>
+                            <option value="Selesai">Sukses / Selesai</option>
+                            <option value="Dibatalkan">Dibatalkan</option>
+                            <option value="Dana dikembalikan">Dana Dikembalikan / Refund</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort Select -->
+                    <div class="form-group">
+                        <label for="sortSelect">Urutkan</label>
+                        <select id="sortSelect" class="form-select">
+                            <option value="newest">Tahun: Terbaru</option>
+                            <option value="oldest">Tahun: Terlama</option>
+                            <option value="price-desc">Harga: Tertinggi</option>
+                            <option value="price-asc">Harga: Terendah</option>
+                            <option value="alpha-asc">Abjad: A - Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Spending Summary Panel -->
+                <div class="filter-panel summary-panel">
+                    <h3>Ringkasan Filter</h3>
+                    <div class="summary-row">
+                        <span>Ditemukan:</span>
+                        <strong id="filteredCount">0 item</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Total Nilai:</span>
+                        <strong id="filteredPrice">Rp 0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area: Item Grid -->
+            <div class="content-area">
+                <div class="content-toolbar">
+                    <div class="results-info">
+                        Menampilkan <span id="itemCountDisplay" class="highlight">0</span> dari <span id="totalCountDisplay">0</span> item berbayar
+                    </div>
+                    <div class="layout-toggle">
+                        <button class="btn btn-icon active" id="layoutGrid" title="Tampilan Grid">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn-icon" id="layoutList" title="Tampilan Tabel">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="items-grid" id="itemsContainer">
+                    <!-- Cards will be injected dynamically -->
+                </div>
+
+                <div class="no-results hidden" id="noResults">
+                    <div class="no-results-icon">🔍</div>
+                    <h3>Item tidak ditemukan</h3>
+                    <p>Coba sesuaikan kata kunci pencarian atau filter yang Anda gunakan.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer-bar">
+        <p>&copy; 2026 Play Store Purchases Premium Dashboard. Powered by Antigravity CLI.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
