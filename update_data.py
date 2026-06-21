@@ -102,9 +102,16 @@ for p in purchases:
 # Exclude 0 Rp items
 filtered = [p for p in purchases if p['price'] != 'Rp 0,00']
 
-# Exclude subscriptions
-def is_subscription(title):
+# Exclude subscriptions, VIP, and Kompas
+def should_exclude(title):
     t = title.lower()
+    
+    # Exclude items with 'vip' or 'kompas'
+    if 'vip' in t:
+        return True
+    if 'kompas' in t:
+        return True
+        
     sub_keywords = [
         'tahunan', 'bulanan', 'harian', 'mingguan', 
         'monthly', 'weekly', 'yearly', 'daily', 'annual',
@@ -119,7 +126,7 @@ def is_subscription(title):
             return True
     return False
 
-filtered = [p for p in filtered if not is_subscription(p['title'])]
+filtered = [p for p in filtered if not should_exclude(p['title'])]
 
 # Categorization rules
 def categorize(item):

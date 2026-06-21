@@ -1,17 +1,5 @@
 const purchasesData = [
     {
-        "date": "17 Jun 2025",
-        "price": "Rp 122.100,00",
-        "title": "Kompas Digital Premium 12 Bulan",
-        "status": "Selesai",
-        "buttons": [
-            "Laporkan masalah"
-        ],
-        "category": "Alat & Produktivitas",
-        "year": 2025,
-        "price_numeric": 122100
-    },
-    {
         "date": "15 Apr 2025",
         "price": "Rp 176.490,00",
         "title": "Unlock complete App",
@@ -407,18 +395,6 @@ const purchasesData = [
         "price_numeric": 1998
     },
     {
-        "date": "25 Sep 2023",
-        "price": "Rp 36.630,00",
-        "title": "VIP",
-        "status": "Selesai",
-        "buttons": [
-            "Laporkan masalah"
-        ],
-        "category": "Alat & Produktivitas",
-        "year": 2023,
-        "price_numeric": 36630
-    },
-    {
         "date": "28 Jul 2023",
         "price": "Rp 16.650,00",
         "title": "Coins.100",
@@ -455,18 +431,6 @@ const purchasesData = [
         "price_numeric": 39960
     },
     {
-        "date": "29 Mei 2023",
-        "price": "Rp 33.300,00",
-        "title": "MOTHLY VIP - EN",
-        "status": "Selesai",
-        "buttons": [
-            "Laporkan masalah"
-        ],
-        "category": "Alat & Produktivitas",
-        "year": 2023,
-        "price_numeric": 33300
-    },
-    {
         "date": "26 Mei 2023",
         "price": "Rp 31.080,00",
         "title": "Listen Audiobook Player",
@@ -489,18 +453,6 @@ const purchasesData = [
         "category": "Koin & Hiburan",
         "year": 2023,
         "price_numeric": 18315
-    },
-    {
-        "date": "30 Apr 2023",
-        "price": "Rp 33.300,00",
-        "title": "MOTHLY VIP - EN",
-        "status": "Selesai",
-        "buttons": [
-            "Laporkan masalah"
-        ],
-        "category": "Alat & Produktivitas",
-        "year": 2023,
-        "price_numeric": 33300
     },
     {
         "date": "23 Apr 2023",
@@ -2369,18 +2321,6 @@ const purchasesData = [
         "category": "Alat & Produktivitas",
         "year": 2018,
         "price_numeric": 3400
-    },
-    {
-        "date": "18 Jun 2018",
-        "price": "Rp 60.000,00",
-        "title": "VIP",
-        "status": "Selesai",
-        "buttons": [
-            "Laporkan masalah"
-        ],
-        "category": "Alat & Produktivitas",
-        "year": 2018,
-        "price_numeric": 60000
     },
     {
         "date": "8 Jun 2018",
