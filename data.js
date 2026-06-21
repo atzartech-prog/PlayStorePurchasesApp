@@ -455,18 +455,6 @@ const purchasesData = [
         "price_numeric": 39960
     },
     {
-        "date": "12 Jul 2023",
-        "price": "Rp 92.130,00",
-        "title": "VIP permanen",
-        "status": "Selesai",
-        "buttons": [
-            "Laporkan masalah"
-        ],
-        "category": "Alat & Produktivitas",
-        "year": 2023,
-        "price_numeric": 92130
-    },
-    {
         "date": "29 Mei 2023",
         "price": "Rp 33.300,00",
         "title": "MOTHLY VIP - EN",
